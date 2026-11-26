@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_register_form_split" model="ir.ui.view">
+        <field name="name">account.payment.register.form.split</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount']" position="after">
+                <field name="can_split_payment" invisible="1"/>
+                <field name="use_custom_rate" invisible="not can_split_payment"/>
+                <field name="custom_rate"
+                       invisible="not can_split_payment or not use_custom_rate"
+                       required="use_custom_rate"/>
+            </xpath>
+
+            <xpath expr="//group" position="after">
+                <div invisible="not can_split_payment" class="mt-3">
+                    <label for="split_line_ids" string="Invoice Payment Allocation" class="fw-bold"/>
+                    <field name="split_line_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0"
+                              decoration-info="line_status == 'partial'"
+                              decoration-danger="line_status == 'over'">
+                            <field name="move_line_id" column_invisible="1" force_save="1"/>
+                            <field name="line_status" column_invisible="1"/>
+                            <field name="invoice_currency_id" column_invisible="1"/>
+                            <field name="payment_currency_id" column_invisible="1"/>
+                            <field name="move_id"/>
+                            <field name="invoice_date_due"/>
+                            <field name="amount_residual" widget="monetary"
+                                   options="{'currency_field': 'invoice_currency_id'}"
+                                    force_save="1"/>
+                            <field name="amount_due_payment_currency" widget="monetary"
+                                   options="{'currency_field': 'payment_currency_id'}"/>
+                            <field name="amount_to_pay" widget="monetary"
+                                   options="{'currency_field': 'payment_currency_id'}"
+                                   sum="Total"/>
+                            <field name="effective_rate" optional="hide"/>
+                        </list>
+                    </field>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

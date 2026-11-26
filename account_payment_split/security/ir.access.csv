@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,operation
+access_account_payment_register_split_user,account.payment.register.split user,model_account_payment_register_split,account.group_account_invoice,crud
